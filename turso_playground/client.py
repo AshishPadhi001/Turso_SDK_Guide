@@ -3,13 +3,12 @@ import os
 from dotenv import load_dotenv
 import libsql
 
-# Load DB connection details from a .env in this directory (or project root)
+
+# Load DB connection details
 load_dotenv()
-DB_URL = os.getenv("DB_URL")
-DB_TOKEN = os.getenv("DB_AUTH_TOKEN")
+url   = os.getenv("TEST_DB_URL")
+token = os.getenv("TEST_DB_TOKEN")
 
-if not DB_URL or not DB_TOKEN:
-    raise RuntimeError("DB_URL and DB_AUTH_TOKEN must be set in your .env file")
-
-# Direct remote connection (no local replica file)
-conn = libsql.connect(DB_URL, auth_token=DB_TOKEN)
+# Connect to local replica + sync
+#Instead of "test.db" can write anything for local replica if you dont write that then local replica wont get created bu then dont use conn.sync()
+conn = libsql.connect("test.db", sync_url=url, auth_token=token)
